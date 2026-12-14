@@ -1,0 +1,7 @@
+cryptography==50.0.0
+fastapi==0.141.1
+PyMySQL==1.2.4
+python-dotenv==1.2.2
+SQLAlchemy==2.1.10
+uvicorn==0.52.1
+websockets==16.0

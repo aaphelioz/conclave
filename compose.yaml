@@ -1,0 +1,27 @@
+services:
+  banco:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: conclave
+      MYSQL_USER: conclave
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no CMD}
+    volumes:
+      - dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 4s
+      timeout: 4s
+      retries: 35
+  jogo:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://conclave:${DB_PASSWORD}@banco:3306/conclave
+      GRACE_SECONDS: "90"
+    depends_on:
+      banco:
+        condition: service_healthy
+volumes:
+  dados:
