@@ -34,6 +34,10 @@ O projeto busca preservar a essência estratégica de Coup enquanto oferece uma 
 
 Conclave é um projeto independente, sem associação oficial com os criadores ou a editora de Coup.
 
+### V. — Jogue Agora
+
+https://conclave-pygw.onrender.com
+
 ---
 
 *Cinco personagens. Inúmeras mentiras. Apenas um vencedor.*
